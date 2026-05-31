@@ -1,0 +1,16 @@
+package br.com.fiap.fireWatch.controller;
+
+import jakarta.servlet.http.HttpServletResponse;
+import org.springframework.web.bind.annotation.GetMapping;
+import org.springframework.web.bind.annotation.RestController;
+
+import java.io.IOException;
+
+@RestController
+public class RootController {
+
+    @GetMapping("/")
+    public void redirecionarParaSwagger(HttpServletResponse response) throws IOException {
+        response.sendRedirect("/swagger-ui/index.html");
+    }
+}
