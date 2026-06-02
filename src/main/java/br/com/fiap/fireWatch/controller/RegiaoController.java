@@ -10,17 +10,15 @@ import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.PathVariable;
 import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.PutMapping;
+import org.springframework.web.bind.annotation.RequestBody; // <-- IMPORT CORRETO DO SPRING!
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RestController;
 
 import br.com.fiap.fireWatch.dto.request.RegiaoRequestDTO;
 import br.com.fiap.fireWatch.dto.response.RegiaoResponseDTO;
 import br.com.fiap.fireWatch.service.RegiaoService;
-import io.swagger.v3.oas.annotations.parameters.RequestBody;
 import jakarta.validation.Valid;
-import lombok.Data;
 
-@Data
 @RestController
 @RequestMapping("/api/v2/regioes")
 public class RegiaoController {
@@ -51,10 +49,9 @@ public class RegiaoController {
         return ResponseEntity.ok(response);
     }
 
-    @PostMapping("/{id}")
     @DeleteMapping("/{id}")
     public ResponseEntity<Void> deletar(@PathVariable Long id) {
         service.deletar(id);
-        return ResponseEntity.noContent().build(); // Retorna o status 204
+        return ResponseEntity.noContent().build();
     }
 }

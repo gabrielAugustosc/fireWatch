@@ -26,14 +26,10 @@ public class SensorService {
     private ModelMapper modelMapper;
 
     public SensorResponseDTO criar(SensorRequestDTO requestDTO) {
-        // 1. Busca a Região pelo ID que veio no DTO
         Regiao regiao = regiaoRepository.findById(requestDTO.getRegiaoId())
                 .orElseThrow(() -> new RuntimeException("Região não encontrada"));
-
-        // 2. Converte o DTO para Entidade
         Sensor sensor = modelMapper.map(requestDTO, Sensor.class);
-        
-        // 3. Associa a região ao sensor
+        sensor.setId(null);
         sensor.setRegiao(regiao);
 
         Sensor salvo = repository.save(sensor);
@@ -60,7 +56,8 @@ public class SensorService {
                 .orElseThrow(() -> new RuntimeException("Região não encontrada"));
 
         modelMapper.map(requestDTO, sensor);
-        sensor.setRegiao(regiao); // Garante que a região atualizada seja setada
+        sensor.setId(id);
+        sensor.setRegiao(regiao); 
 
         Sensor atualizado = repository.save(sensor);
         return modelMapper.map(atualizado, SensorResponseDTO.class);

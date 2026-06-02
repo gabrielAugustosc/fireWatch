@@ -30,6 +30,9 @@ public class EmissaoCarbonoService {
                 .orElseThrow(() -> new RuntimeException("Sensor não encontrado"));
 
         EmissaoCarbono emissao = modelMapper.map(requestDTO, EmissaoCarbono.class);
+        
+        emissao.setId(null); 
+        
         emissao.setSensor(sensor);
 
         EmissaoCarbono salva = repository.save(emissao);
@@ -56,6 +59,10 @@ public class EmissaoCarbonoService {
                 .orElseThrow(() -> new RuntimeException("Sensor não encontrado"));
 
         modelMapper.map(requestDTO, emissao);
+        
+        // Proteção para o método de atualizar
+        emissao.setId(id); 
+        
         emissao.setSensor(sensor);
 
         EmissaoCarbono atualizada = repository.save(emissao);

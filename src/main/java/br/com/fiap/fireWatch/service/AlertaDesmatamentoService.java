@@ -30,6 +30,8 @@ public class AlertaDesmatamentoService {
                 .orElseThrow(() -> new RuntimeException("Sensor não encontrado"));
 
         AlertaDesmatamento alerta = modelMapper.map(requestDTO, AlertaDesmatamento.class);
+        alerta.setId(null); 
+        
         alerta.setSensor(sensor);
 
         AlertaDesmatamento salvo = repository.save(alerta);
@@ -56,6 +58,7 @@ public class AlertaDesmatamentoService {
                 .orElseThrow(() -> new RuntimeException("Sensor não encontrado"));
 
         modelMapper.map(requestDTO, alerta);
+        alerta.setId(id); 
         alerta.setSensor(sensor);
 
         AlertaDesmatamento atualizado = repository.save(alerta);
